@@ -76,7 +76,8 @@ let connectionPromise = null;
 async function connectDB() {
   if (mongoose.connection.readyState === 1) return mongoose.connection;
   if (!connectionPromise) {
-    const uri = process.env.MONGODB_URI || (process.env.NODE_ENV !== 'production' ? 'mongodb://localhost:27017/hotel_booking' : '');
+    const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.NETLIFY);
+    const uri = process.env.MONGODB_URI || (!isProd ? 'mongodb://localhost:27017/hotel_booking' : '');
     if (!uri) {
       throw new Error('MONGODB_URI environment variable is not configured');
     }
